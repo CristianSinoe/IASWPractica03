@@ -1,0 +1,45 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: premier-backend
+    environment:
+      DATASET_DIR: /workspace/entrenamiento/dataset
+      MODEL_DIR: /workspace/entrenamiento/models
+      MODEL_PATH: /workspace/entrenamiento/models/premier_league_cnn.keras
+      CLASS_INDICES_PATH: /workspace/entrenamiento/models/class_indices.json
+      CORS_ORIGINS: http://localhost:5173
+    volumes:
+      - ./entrenamiento/dataset:/workspace/entrenamiento/dataset
+      - ./entrenamiento/models:/workspace/entrenamiento/models
+    ports:
+      - "8001:8000"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        VITE_API_BASE_URL: http://localhost:8001
+    container_name: premier-frontend
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+
+  entrenamiento:
+    build:
+      context: .
+      dockerfile: entrenamiento/Dockerfile
+    container_name: premier-entrenamiento
+    environment:
+      DATASET_DIR: /workspace/entrenamiento/dataset
+      MODEL_DIR: /workspace/entrenamiento/models
+      MODEL_PATH: /workspace/entrenamiento/models/premier_league_cnn.keras
+      CLASS_INDICES_PATH: /workspace/entrenamiento/models/class_indices.json
+    volumes:
+      - ./entrenamiento/dataset:/workspace/entrenamiento/dataset
+      - ./entrenamiento/models:/workspace/entrenamiento/models
+    profiles:
+      - tools

@@ -1,0 +1,31 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Node / frontend build artifacts
+node_modules/
+dist/
+
+# Environment files
+.env
+.env.*
+
+# Local project artifacts
+backend/.venv/
+frontend/node_modules/
+entrenamiento/dataset/

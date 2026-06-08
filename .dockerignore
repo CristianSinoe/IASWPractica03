@@ -1,0 +1,12 @@
+.git
+.gitignore
+.agents
+.codex
+backend/.venv
+frontend/node_modules
+frontend/dist
+entrenamiento/dataset
+entrenamiento/models
+.DS_Store
+**/__pycache__
+**/*.pyc
